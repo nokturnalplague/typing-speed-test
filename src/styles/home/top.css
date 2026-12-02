@@ -60,21 +60,26 @@
   box-sizing: border-box;
 }
 
-.settings select {
-  padding-right: 2rem;
-}
-
 .settings li:has(select) {
   position: relative;
+  min-width: 9rem;
+}
+
+.settings select {
+  padding-right: 1.75rem;
+  min-width: 9rem;
 }
 
 .settings li:has(select)::after {
-  content: '⌄';
+  content: '';
   position: absolute;
-  right: 0.5rem;
+  right: 0.875rem;
   top: 50%;
-  transform: translateY(-65%);
-  font-size: 1.5rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-75%) rotate(45deg);
   color: var(--n0);
   pointer-events: none;
 }
