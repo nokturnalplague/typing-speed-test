@@ -1,7 +1,7 @@
 .container {
   margin-inline: auto;
   padding-inline: 1.25rem;
-  max-width: 75rem;
+  max-width: 80rem;
 }
 
 .separator > :not(:last-child) {

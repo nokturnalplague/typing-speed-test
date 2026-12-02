@@ -38,9 +38,14 @@
         <span class="regular m n1">Time: <span class="bold m n0" id="time"></span></span>
       </div>
       <div class="settings separator">
-        <div class="difficulty" id="difficulty" role="radiogroup" aria-labelledby="difficulty-title">
+        <div class="difficulty" id="difficulty" aria-labelledby="difficulty-title">
           <span class="regular s n1" id="difficulty-title">Difficulty:</span>
-          <ul>
+          <select name="difficulty-mobile" id="difficulty-mobile" class="difficulty-mobile regular s n0" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <ul class="difficulty-desktop" role="radiogroup">
             <li>
               <input type="radio" name="difficulty" id="easy">
               <label for="easy" class="regular s n0">Easy</label>
@@ -55,11 +60,17 @@
             </li>
           </ul>
         </div>
-        <div class="mode" id="mode" role="radiogroup" aria-labelledby="mode-title">
+        <div class="mode" id="mode" aria-labelledby="mode-title">
           <span class="regular s n1" id="mode-title">Mode:</span>
-          <ul>
+          <select name="mode-mobile" id="mode-mobile" class="mode-mobile regular s n0" aria-label="Mode">
+            <option value="60s">Timed (60s)</option>
+            <option value="90s">Timed (90s)</option>
+            <option value="120s">Timed (120s)</option>
+            <option value="pass">Passage</option>
+          </select>
+          <ul class="mode-desktop" role="radiogroup">
             <li>
-              <input type="radio" name="mode" id="timed">
+              <input type="radio" name="mode" id="timed" aria-label="Timed">
               <select name="duration" id="duration" class="regular s n0" aria-label="Test duration">
                 <option value="60">Timed (60s)</option>
                 <option value="90">Timed (90s)</option>
