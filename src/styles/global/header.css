@@ -73,3 +73,10 @@
     height: 32px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .header .responsive > *,
+  .header .logo {
+    transition: none;
+  }
+}
