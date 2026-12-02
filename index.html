@@ -59,12 +59,12 @@
           <span class="regular s n1" id="mode-title">Mode:</span>
           <ul>
             <li>
-              <input type="radio" name="mode" id="60s">
-              <label for="60s" class="regular s n0">Timed (60s)</label>
-            </li>
-            <li>
-              <input type="radio" name="mode" id="120s">
-              <label for="120s" class="regular s n0">Timed (120s)</label>
+              <input type="radio" name="mode" id="timed">
+              <select name="duration" id="duration" class="regular s n0" aria-label="Test duration">
+                <option value="60">Timed (60s)</option>
+                <option value="90">Timed (90s)</option>
+                <option value="120">Timed (120s)</option>
+              </select>
             </li>
             <li>
               <input type="radio" name="mode" id="pass">

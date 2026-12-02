@@ -49,3 +49,53 @@ main {
   box-sizing: border-box;
   width: 100%;
 }
+
+/* SELECT */
+
+select {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  appearance: base-select;
+  cursor: pointer;
+}
+
+select::picker(select) {
+  appearance: base-select;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+}
+
+option {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+select::picker-icon,
+option::checkmark {
+  display: none;
+}
+
+option:hover,
+option:focus,
+option:checked {
+  background: transparent;
+  color: inherit;
+}

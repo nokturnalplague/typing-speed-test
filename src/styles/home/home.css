@@ -19,9 +19,8 @@
 }
 
 .home p span.caret {
-  /* box-shadow: inset 2px 0 var(--p1); */
   background: #95959759;
-  border-radius: .1225rem;
+  border-radius: 0.125rem;
 }
 
 .home textarea {
