@@ -7,12 +7,19 @@
   padding-bottom: 0.75rem;
 }
 
-.top .stats span {
-  transition: color 150ms ease-in-out;
+.top .stats {
+  transition: width 300ms ease-in-out;
+}
+
+.top .stats > span {
+  transition: font-size 300ms ease-in-out;
 }
 
 .top .stats span > span {
   margin-left: 0.5rem;
+  transition:
+    color 300ms ease,
+    margin-left 300ms ease-in-out;
 }
 
 /* .top .stats #wpm {
@@ -33,15 +40,21 @@
 
 .top .settings > div {
   display: flex;
-
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
+  transition: padding 300ms ease-in-out;
+}
+
+.top
+  .settings
+  :is(.difficulty-desktop, .mode-desktop, .difficulty-mobile, .mode-mobile) {
+  opacity: 1;
+  transition: opacity 300ms ease-in-out;
 }
 
 .top .settings div ul {
   display: flex;
-
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -126,11 +139,7 @@
   color: var(--n0);
 }
 
-.top .settings input:checked + :is(label, select) {
-  color: var(--p1);
-  border-color: var(--p1);
-}
-
+.top .settings input:checked + :is(label, select),
 .top .settings input:enabled:not(:checked) + :is(label, select):hover {
   color: var(--p1);
   border-color: var(--p1);
@@ -161,6 +170,12 @@
     opacity: 0;
     transform: translateY(-8px) scaleY(0.9);
   }
+
+  .top
+    .settings
+    :is(.difficulty-desktop, .mode-desktop, .difficulty-mobile, .mode-mobile) {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 1250px) {
@@ -190,11 +205,11 @@
   }
 }
 
-@media (max-width: 950px) {
+@media (max-width: 850px) {
   .top {
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .top .stats {
@@ -229,10 +244,23 @@
   .top .stats > span {
     flex-direction: column;
     font-size: 1rem;
-    gap: .25rem;
+    gap: 0.25rem;
   }
 
   .top .stats span > span {
     margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top .stats,
+  .top .stats span,
+  .top
+    .settings
+    :is(.difficulty-desktop, .mode-desktop, .difficulty-mobile, .mode-mobile),
+  .top .settings > div,
+  .top .settings select::picker(select),
+  .top .settings select::picker-icon {
+    transition: none;
   }
 }
