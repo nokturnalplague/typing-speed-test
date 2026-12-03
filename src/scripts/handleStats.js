@@ -5,7 +5,7 @@ function setStats(right, wrong, acc, wpm) {
   localStorage.setItem('wpm', wpm);
 
   const best = localStorage.getItem('best');
-  if (best === null && wpm > best) {
+  if (best === null || wpm > best) {
     localStorage.setItem('best', wpm);
   }
 }
