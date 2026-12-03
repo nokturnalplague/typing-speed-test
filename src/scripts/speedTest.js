@@ -1,17 +1,24 @@
 import { changeMain } from './changeMain.js';
-import { calculateAcc, calculateWpm, setStats } from './handleStats.js';
+import {
+  calculateAcc,
+  calculateWpm,
+  setStats,
+  formatTime,
+} from './handleStats.js';
 
 function speedTest() {
   const home = document.querySelector('.home');
   const startBtn = document.querySelector('#start');
-  const settings = document.querySelectorAll('.settings input[type="radio"]');
+  const settings = document.querySelectorAll(
+    '.settings :is(input[type="radio"], select)',
+  );
   const input = document.querySelector('#value');
 
   const wpmEl = document.querySelector('#wpm');
   const accEl = document.querySelector('#acc');
   const timeEl = document.querySelector('#time');
 
-  let activeMode;
+  let activeMode, duration;
 
   const textEl = document.querySelector('#text');
   let text, textArray, textLen;
@@ -45,7 +52,6 @@ function speedTest() {
   }
 
   function timer() {
-    // USAR FORMATTIME()
     started = performance.now();
 
     interval = setInterval(() => {
@@ -53,8 +59,8 @@ function speedTest() {
 
       let timeValue;
 
-      if (activeMode === '60s') {
-        timeValue = Math.max(0, Math.ceil(60 - time));
+      if (activeMode === 'timed') {
+        timeValue = Math.max(0, Math.ceil(duration - time));
       } else {
         timeValue = Math.floor(time);
       }
@@ -62,19 +68,16 @@ function speedTest() {
       const wpm = calculateWpm(typed, time);
       wpmEl.innerText = wpm;
 
-      const minutes = Math.floor(timeValue / 60);
-      const seconds = String(timeValue % 60).padStart(2, '0');
+      timeEl.innerText = formatTime(timeValue);
 
-      timeEl.innerText = `${minutes}:${seconds}`;
-
-      if (!(activeMode === 'pass')) {
+      if (activeMode === 'timed') {
         timeEl.style.color = 'var(--yel)';
         if (timeValue <= 10) {
           timeEl.style.color = 'var(--red)';
         }
       }
 
-      if (activeMode === '60s' && time >= 60) {
+      if (activeMode === 'timed' && time >= duration) {
         finishTest();
       }
     }, 1000);
@@ -98,8 +101,6 @@ function speedTest() {
     const inputValue = input.value;
     const inputArray = Array.from(inputValue);
     const inputLen = inputArray.length;
-
-    const time = (performance.now() - started) / 1000;
 
     const acc = calculateAcc(right, wrong);
     accEl.innerText = `${acc}%`;
@@ -158,6 +159,9 @@ function speedTest() {
     textLen = textArray.length;
 
     activeMode = document.querySelector('.mode input:checked').id;
+    if (activeMode === 'timed') {
+      duration = Number(document.querySelector('#duration').value);
+    }
 
     right = 0;
     wrong = 0;
