@@ -34,8 +34,8 @@ async function initialLoad() {
 
   const textEl = document.querySelector('#text');
 
-  function updateText(id) {
-    const passages = data[id];
+  function updateText(value) {
+    const passages = data[value];
     const len = passages.length;
     const number = Math.floor(Math.random() * len);
 
@@ -53,39 +53,50 @@ async function initialLoad() {
 
   const timeEl = document.querySelector('#time');
 
-  function updateTime(id) {
-    switch (id) {
-      case '60s':
-        timeEl.innerText = '1:00';
-        break;
-      default:
-        timeEl.innerText = '0:00';
+  function updateTime(value) {
+    if (value === '60' || value === '60s') {
+      timeEl.innerText = '1:00';
+    } else if (value === '90' || value === '90s') {
+      timeEl.innerText = '1:30';
+    } else if (value === '120' || value === '120s') {
+      timeEl.innerText = '2:00';
+    } else {
+      timeEl.innerText = '0:00';
     }
   }
 
-  /* SETTINGS */
+  /* DIFFICULTY */
 
-  const difficulties = document.querySelectorAll(
-    '.difficulty input[type="radio"]',
-  );
-  const modes = document.querySelectorAll('.mode input[type="radio"]');
+  if (window.innerWidth > 1250) {
+    const difficulties = document.querySelectorAll(
+      '.difficulty-desktop input[type="radio"]',
+    );
 
-  function settingsActive(setting, callback) {
-    if (setting.length) {
-      const initial = setting[0];
+    if (difficulties.length) {
+      const initial = difficulties[0];
       initial.checked = true;
-      callback(initial.id);
+      updateText(initial.id);
 
-      setting.forEach((item) => {
-        item.addEventListener('change', (e) => {
-          callback(e.currentTarget.id);
+      difficulties.forEach((difficulty) => {
+        difficulty.addEventListener('change', (e) => {
+          updateText(e.currentTarget.id);
         });
       });
     }
-  }
+  } else {
+    const difficultiesEl = document.querySelector('.difficulty-mobile');
+    const difficulties = Array.from(difficultiesEl.options);
 
-  settingsActive(difficulties, updateText);
-  settingsActive(modes, updateTime);
+    if (difficulties.length) {
+      const initial = difficulties[0];
+      initial.selected = true;
+      updateText(initial.value);
+
+      difficultiesEl.addEventListener('change', (e) => {
+        updateText(e.currentTarget.value);
+      });
+    }
+  }
 
   return true;
 }
