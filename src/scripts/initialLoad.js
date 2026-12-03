@@ -1,4 +1,5 @@
 import { changeMain } from './changeMain.js';
+import { formatTime } from './handleStats.js';
 
 async function getData() {
   try {
@@ -54,15 +55,8 @@ async function initialLoad() {
   const timeEl = document.querySelector('#time');
 
   function updateTime(value) {
-    if (value === '60' || value === '60s') {
-      timeEl.innerText = '1:00';
-    } else if (value === '90' || value === '90s') {
-      timeEl.innerText = '1:30';
-    } else if (value === '120' || value === '120s') {
-      timeEl.innerText = '2:00';
-    } else {
-      timeEl.innerText = '0:00';
-    }
+    const timeValue = value === 'pass' ? 0 : Number(value);
+    timeEl.innerText = formatTime(timeValue);
   }
 
   /* DIFFICULTY */
@@ -84,18 +78,13 @@ async function initialLoad() {
       });
     }
   } else {
-    const difficultiesEl = document.querySelector('.difficulty-mobile');
-    const difficulties = Array.from(difficultiesEl.options);
+    const difficulties = document.querySelector('.difficulty-mobile');
 
-    if (difficulties.length) {
-      const initial = difficulties[0];
-      initial.selected = true;
-      updateText(initial.value);
+    updateText(difficulties.value);
 
-      difficultiesEl.addEventListener('change', (e) => {
-        updateText(e.currentTarget.value);
-      });
-    }
+    difficulties.addEventListener('change', (e) => {
+      updateText(e.currentTarget.value);
+    });
   }
 
   /* MODE */
@@ -104,43 +93,40 @@ async function initialLoad() {
     const modes = document.querySelectorAll(
       '.mode-desktop input[type="radio"]',
     );
-    const timeDurationEl = document.querySelector('#duration');
-    const timeDuration = Array.from(timeDurationEl);
+    const timeDuration = document.querySelector('#duration');
 
     if (modes.length) {
       const initial = modes[0];
       initial.checked = true;
+
       if (initial.id === 'timed') {
-        const initialTime = timeDuration[0];
-        initialTime.selected = true;
-        updateTime(initialTime.value);
+        updateTime(timeDuration.value);
       }
 
       modes.forEach((mode) => {
         mode.addEventListener('change', (e) => {
-          if ((e.currentTarget.id = 'pass')) {
+          if (e.currentTarget.id === 'pass') {
             updateTime('pass');
+          } else {
+            updateTime(timeDuration.value);
           }
         });
       });
 
-      timeDurationEl.addEventListener('change', (e) => {
+      timeDuration.addEventListener('change', (e) => {
+        const timed = modes[0];
+        timed.checked = true;
         updateTime(e.currentTarget.value);
       });
     }
   } else {
-    const modesEl = document.querySelector('.mode-mobile');
-    const modes = Array.from(modesEl.options);
+    const modes = document.querySelector('.mode-mobile');
 
-    if (modes.length) {
-      const initial = modes[0];
-      initial.selected = true;
-      updateTime(initial.value);
+    updateTime(modes.value);
 
-      modesEl.addEventListener('change', (e) => {
-        updateTime(e.currentTarget.value);
-      });
-    }
+    modes.addEventListener('change', (e) => {
+      updateTime(e.currentTarget.value);
+    });
   }
 
   return true;

@@ -24,4 +24,11 @@ function calculateAcc(right, wrong) {
   return acc;
 }
 
-export { calculateAcc, calculateWpm, setStats };
+function formatTime(time) {
+  const minutes = Math.floor(time / 60);
+  const seconds = String(time % 60).padStart(2, '0');
+
+  return `${minutes}:${seconds}`;
+}
+
+export { calculateAcc, calculateWpm, setStats, formatTime };

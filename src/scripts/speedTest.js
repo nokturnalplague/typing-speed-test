@@ -45,6 +45,7 @@ function speedTest() {
   }
 
   function timer() {
+    // USAR FORMATTIME()
     started = performance.now();
 
     interval = setInterval(() => {
