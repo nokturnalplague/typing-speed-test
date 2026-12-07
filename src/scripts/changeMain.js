@@ -65,12 +65,22 @@ function changeMain(page) {
     wpmEl.id = 'wpm';
     wpmEl.innerText = wpm ? `${wpm}` : '0';
     wpmLi.append('WPM: ', wpmEl);
+    if (page === 'nwpb') {
+      wpmEl.style.color = 'var(--grn)';
+    }
 
     const accLi = statsLi.cloneNode();
     const accEl = liSpan.cloneNode();
     accEl.id = 'acc';
     accEl.innerText = acc ? `${acc}%` : '0%';
     accLi.append('Accuracy: ', accEl);
+    if (acc === 100) {
+      accEl.style.color = 'var(--grn)';
+    } else if (acc < 50) {
+      accEl.style.color = 'var(--red)';
+    } else {
+      accEl.style.color = 'var(--yel)';
+    }
 
     const charLi = statsLi.cloneNode();
     const charEl = liSpan.cloneNode();
