@@ -82,6 +82,14 @@
   align-items: center;
   justify-content: center;
   gap: 2.5rem;
+  padding-inline: 2rem;
+  transition: gap 300ms ease-in-out;
+}
+
+.result-content > img {
+  transition:
+    width 300ms ease,
+    height 300ms ease;
 }
 
 .result .text {
@@ -89,13 +97,13 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  text-align: center;
   gap: 0.5rem;
 }
 
 .result .stats ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  justify-content: space-between;
   gap: 1.5rem;
 }
 
@@ -139,21 +147,71 @@
 }
 
 .result.stars > div:first-child::before {
-  content: url('../../pictures/pattern-star-2.svg');
+  content: '';
+  background: url('../../pictures/pattern-star-2.svg') center / contain
+    no-repeat;
   display: block;
   width: 32px;
   height: 32px;
   position: absolute;
   top: 8rem;
   left: 0;
+  margin-left: 1rem;
 }
 
 .result.stars > div:first-child::after {
-  content: url('../../pictures/pattern-star-1.svg');
+  content: '';
+  background: url('../../pictures/pattern-star-1.svg') center / contain
+    no-repeat;
   display: block;
   width: 74px;
   height: 74px;
   position: absolute;
   bottom: 10rem;
   right: 0;
+  margin-right: 2rem;
+  transition:
+    width 300ms ease,
+    height 300ms ease;
+}
+
+@media (max-width: 650px) {
+  .result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result-content {
+    gap: 1.5rem;
+  }
+
+  .result-content > img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .result .stats {
+    align-self: stretch;
+  }
+
+  .result .stats ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .result.confetti > div:last-child {
+    justify-self: center;
+  }
+
+  .result.stars > div:first-child::after {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-content,
+  .result-content > img,
+  .result.stars > div:first-child::after {
+    transition: none;
+  }
 }

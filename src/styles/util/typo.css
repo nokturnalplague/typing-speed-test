@@ -24,6 +24,7 @@
   font-family: var(--main-font);
   font-size: 2rem;
   line-height: 1.25;
+  transition: font-size 300ms ease;
 }
 
 .l {
@@ -53,5 +54,11 @@
 @media (max-width: 800px) {
   .xl {
     font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xl {
+    transition: none;
   }
 }
