@@ -74,7 +74,7 @@ function changeMain(page) {
     accEl.id = 'acc';
     accEl.innerText = acc ? `${acc}%` : '0%';
     accLi.append('Accuracy: ', accEl);
-    if (acc === 100) {
+    if (acc === '100') {
       accEl.style.color = 'var(--grn)';
     } else if (acc < 50) {
       accEl.style.color = 'var(--red)';
@@ -109,10 +109,12 @@ function changeMain(page) {
   buttonImg.alt = '';
   buttonImg.src = './src/pictures/icon-restart.svg';
 
-  if (page === 'err' || page === 'rslt') {
-    button.append('Try Again', buttonImg);
-  } else if (page === 'frst' || page === 'nwpb') {
+  if (page === 'nwpb' || page === 'rslt') {
+    button.append('Go Again', buttonImg);
+  } else if (page === 'frst') {
     button.append('Beat This Score', buttonImg);
+  } else if (page === 'err') {
+    button.append('Try Again', buttonImg);
   }
 
   button.addEventListener('click', () => {
